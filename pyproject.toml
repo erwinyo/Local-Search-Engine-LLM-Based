@@ -1,0 +1,36 @@
+[project]
+name = "local-search-engine-llm-based"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "ipykernel>=6.30.1",
+    "loguru>=0.7.3",
+    "ollama>=0.6.0",
+    "python-dotenv>=1.1.1",
+    "qdrant-client>=1.15.1",
+    "sentence-transformers>=5.1.1",
+    "torch>=2.7.1",
+    "torchaudio>=2.7.1",
+    "torchvision>=0.22.1",
+    "transformers",
+]
+
+# Default PyPI source
+[tool.uv.sources]
+markupsafe = { index = "pypi" }
+
+torch = { index = "pytorch-cu118" }
+torchaudio = { index = "pytorch-cu118" }
+torchvision = { index = "pytorch-cu118" }
+transformers = { git = "https://github.com/huggingface/transformers", rev = "v4.56.0-Embedding-Gemma-preview" }
+
+# Explicitly define indexes
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+
+[[tool.uv.index]]
+name = "pytorch-cu118"
+url = "https://download.pytorch.org/whl/cu118"
